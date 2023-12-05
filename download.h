@@ -1,7 +1,13 @@
 #include <stdio.h>
-#include <netdb.h>
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
 #include <stdlib.h>
+#include <netdb.h>
+#include <unistd.h>
 #include <string.h>
+#include <regex.h>
+#include <termios.h>
 
 #define FTP_PORT    21
 
