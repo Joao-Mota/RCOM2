@@ -8,6 +8,7 @@ int main(int argc, char *argv[]) {
     } 
 
     struct URL url;
+    memset(&url, 0, sizeof(url));
     if (getIP(argv[1], &url)) {
         printf("Error getting IP address\n");
         exit(-1);
@@ -23,32 +24,32 @@ int main(int argc, char *argv[]) {
 int getIP(char *input, struct URL *url) {
     struct hostent *h;
 
-    if ((h = gethostbyname(url->host)) == NULL) {
-        herror("gethostbyname()");
-        exit(-1);
-    }
-
     if (strncmp(input, "ftp://", 6) == 0) {
-        url += 6;
+        input += 7;
     }
 
     if (strchr(input, '@') != NULL) {
         sscanf(input, "%[^:]:%[^@]@%[^/]/%s", url->user, url->password, url->host, url->path);
     } 
     
-    else {
-        url->user = "anonymous";
-        url->password = "";
-        sscanf(input, "%[^/]/%s", url->host, url->path);
-    }
-
-    strcpy(url->ip, inet_ntoa(*((struct in_addr *) h->h_addr)));
-
     printf("User : %s\n", url->user);
     printf("Password : %s\n", url->password);
     printf("Host name : %s\n", url->host);
     printf("Path : %s\n", url->path);
     printf("IP Address : %s\n", url->ip);
+    
+    if ((h = gethostbyname(url->host)) == NULL) {
+        herror("gethostbyname()");
+        exit(-1);
+    }
+    
+    else {
+    	strcpy(url->user, "anonymous");
+    	strcpy(url->password, "");
+        sscanf(input, "%[^/]/%s", url->host, url->path);
+    }
+
+    strcpy(url->ip, inet_ntoa(*((struct in_addr *) h->h_addr)));
 
     return 0;
 }
