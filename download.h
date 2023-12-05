@@ -14,11 +14,10 @@ struct hostent {
 
 
 struct URL {
-    char host[500];      // 'ftp.up.pt'
-    char resource[500];  // 'parrot/misc/canary/warrant-canary-0.txt'
-    char file[500];      // 'warrant-canary-0.txt'
     char user[500];      // 'username'
     char password[500];  // 'password'
+    char host[500];      // 'ftp.up.pt'
+    char path[500];      // '/pub/CPAN/'
     char ip[500];        // 193.137.29.15
 };
 

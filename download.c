@@ -28,10 +28,26 @@ int getIP(char *input, struct URL *url) {
         exit(-1);
     }
 
+    if (strncmp(input, "ftp://", 6) == 0) {
+        url += 6;
+    }
+
+    if (strchr(input, '@') != NULL) {
+        sscanf(input, "%[^:]:%[^@]@%[^/]/%s", url->user, url->password, url->host, url->path);
+    } 
+    
+    else {
+        user = "anonymous";
+        password = "";
+        sscanf(input, "%[^/]/%s", host, path);
+    }
+
     strcpy(url->ip, inet_ntoa(*((struct in_addr *) h->h_addr)));
 
-
-    printf("Host name  : %s\n", h->h_name);
+    printf("User : %s\n", url->user);
+    printf("Password : %s\n", url->password);
+    printf("Host name : %s\n", url->host);
+    printf("Path : %s\n", url->path);
     printf("IP Address : %s\n", url->ip);
 
     return 0;
