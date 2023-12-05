@@ -5,6 +5,7 @@
 
 #define FTP_PORT    21
 
+/*
 struct hostent {
     char *h_name;    // Official name of the host.
     char **h_aliases;    // A NULL-terminated array of alternate names for the host.
@@ -13,7 +14,7 @@ struct hostent {
     char **h_addr_list;    // A zero-terminated array of network addresses for the host.
     // Host addresses are in Network Byte Order.
 };
-
+*/
 
 struct URL {
     char user[500];      // 'username'
