@@ -37,9 +37,9 @@ int getIP(char *input, struct URL *url) {
     } 
     
     else {
-        user = "anonymous";
-        password = "";
-        sscanf(input, "%[^/]/%s", host, path);
+        url->user = "anonymous";
+        url->password = "";
+        sscanf(input, "%[^/]/%s", url->host, url->path);
     }
 
     strcpy(url->ip, inet_ntoa(*((struct in_addr *) h->h_addr)));
