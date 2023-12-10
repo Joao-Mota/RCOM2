@@ -27,9 +27,29 @@ struct URL {
     char password[500];  // 'password'
     char host[500];      // 'ftp.up.pt'
     char path[500];      // '/pub/CPAN/'
+    char file[100];      // 'pipe.txt'
     char ip[500];        // 193.137.29.15
 };
+
+typedef enum {
+    START,
+    SINGLE,
+    MULTIPLE,
+    END
+} ResponseState;
 
 int getIP(char *input, struct URL *url);
 
 int clientTCP(char *ip, int port);
+
+int readResponse(const int socket, char* buffer);
+
+int connection(const int socket, const char* user, const char* pass);
+
+int passiveMode(const int socket, char *ip, int *port);
+
+int request(const int socket, char *resource);
+
+int getResource(const int socket, const int socketB, char *filename);
+
+int closeConnection(const int socket, const int socketB);
