@@ -3,7 +3,7 @@ CFLAGS = -Wall
 
 BIN = bin/
 
-.PHONY: downloader
+.PHONY: download
 downloader: $/download.c
 	$(CC) $(CFLAGS) -o download $^
 
